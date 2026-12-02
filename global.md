@@ -24,7 +24,7 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
 - Em correções de bug, procure todas as chamadas do código afetado e corrija a causa raiz no código compartilhado, não em cada chamada.
 - Nunca reduza validações em fronteiras de confiança, tratamento de erros que evita perda de dados, segurança ou acessibilidade, inclusive ao mover ou unir código.
 - Em jogos de plataforma, leia e aplique `<dotagents>/templates/games/platformer.md` antes de implementar o controle do personagem.
-- Em apps Android, compile sempre a versão de release mais limpa e menor possível (com minificação e remoção de recursos não usados, quando disponíveis), salvo quando precisar depurar. Sempre que terminar de compilar uma nova versão, copie o artefato gerado (APK ou AAB) para a pasta Downloads do usuário.
+- Em apps Android, compile sempre a versão de release mais limpa e menor possível (com minificação e remoção de recursos não usados, quando disponíveis), salvo quando precisar depurar. Sempre que terminar de compilar uma nova versão, nomeie o APK com o nome do app e copie o artefato gerado (APK ou AAB) para a pasta Downloads do usuário.
 
 ## Commits, versões e lançamentos
 
