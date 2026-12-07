@@ -127,6 +127,7 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
 - Preserve dados após falhas; mostre erros úteis junto aos campos e não peça informações já disponíveis. Em ações assíncronas, indique andamento, bloqueie envios duplicados e permita recuperar falhas sem perder trabalho. Implemente os estados relevantes (carregamento, vazio, erro, sucesso e indisponibilidade) com os padrões existentes.
 - Em buscas e filtros, preserve o contexto ao abrir e voltar; diferencie ausência de registros de ausência de resultados e ofereça ações úteis. Considere desfazer em operações reversíveis; confirme só consequências que justifiquem interromper o fluxo.
 - Mantenha ações frequentes visíveis e opções avançadas sob divulgação progressiva, sem esconder ações essenciais nem depender só de hover. Preserve teclado, foco visível, rótulos, contraste e áreas de toque; em diálogos e drawers, gerencie o foco e devolva-o ao acionador.
+- Ao truncar nomes de arquivos longos na interface, abrevie no meio, não no fim, para manter visíveis o início, o sufixo e a extensão (ex.: `Q4-boar...final-v3.pdf`, em vez de `Q4-board-deck-fin...`).
 - Sugira registrar decisões específicas no contexto do projeto em vez de ampliar estas regras.
 
 ## Memória do projeto (`MEMORY.md`)
