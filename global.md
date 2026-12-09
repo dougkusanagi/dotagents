@@ -95,7 +95,16 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
 
 - Ao criar ou atualizar seeds, inclua dados realistas e casos de borda relevantes às entidades e telas afetadas: textos extensos, palavras sem espaços, caracteres variados, campos opcionais vazios, valores extremos permitidos e diferentes quantidades de registros. Respeite as regras do domínio; dados inválidos pertencem a testes específicos.
 - Mantenha os cenários de estresse identificáveis e restritos a desenvolvimento/testes. Prefira seeds reproduzíveis e seguras para reexecução, aproveitando a estrutura existente no projeto.
-- Se a entidade possuir imagens, inclua imagens válidas com proporções e dimensões variadas, não apenas URLs fictícias. Prefira assets locais ou fontes estáveis; cubra ausência de imagem quando permitida e falhas de carregamento em testes específicos.
+- Se a entidade possuir imagens, inclua imagens válidas com proporções e dimensões variadas, não apenas URLs fictícias. Prefira assets locais ou fontes estáveis; cubra ausência de imagem quando permitida e falhas de carregamento em testes específicos. Faça as imagens das seeds passarem pelo mesmo tratamento dos uploads reais.
+
+## Imagens e mídia
+
+- Ao criar ou alterar upload, importação ou exibição de imagens, normalize o original na entrada: corrija a orientação, limite as dimensões ao maior uso real da interface (ex.: 1600×2000), converta para WebP com qualidade entre 80 e 85 e remova metadados desnecessários. Guarde o original sem perdas só quando o domínio exigir (ex.: arquivo para impressão ou prova documental).
+- Gere variantes (miniaturas) só para os tamanhos que a interface usa, em WebP e sem ampliar (ex.: `Fit::Max` no Spatie Media Library, em vez de `Fit::Contain`). Uma variante nunca pode ter dimensões maiores que o original. Se ela não ficar menor em bytes, sirva o original.
+- Sirva a variante adequada a cada contexto (lista, detalhe), com `width` e `height`, e use `loading="lazy"` fora da primeira dobra.
+- Em importações de fontes externas (ERP, APIs), compare o hash do conteúdo antes de substituir. Mantenha as imagens iguais e troque só as alteradas; não apague e baixe de novo a coleção inteira.
+- Registre o hash SHA-256 e o tamanho de cada original. Ao excluir ou substituir uma imagem, mova o arquivo para um arquivo morto com prazo de retenção (ex.: 30 dias), em vez de apagá-lo na hora, para que backups e restaurações de bancos anteriores encontrem o arquivo.
+- Cubra com testes o formato e as dimensões do original normalizado, a ausência de ampliação, a variante menor que o original, a troca só das imagens alteradas e a retenção do arquivo removido. Ao mudar variantes existentes, regenere-as e confira a interface antes e depois.
 
 ## Usabilidade e padrões de interface
 
