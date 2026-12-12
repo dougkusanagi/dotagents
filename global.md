@@ -10,6 +10,7 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
 
 ## Ferramentas
 
+- Ao trabalhar com o Chrome já autenticado, use a extensão do ChatGPT para ler a página e operar a aba em segundo plano. Preserve a janela ativa, o mouse e o teclado do usuário. Verifique a conexão com a extensão e tente acessar a aba indicada antes de relatar um bloqueio. Se a tentativa falhar, descreva a falha específica.
 - JS/TS: em projetos novos ou sem gerenciador definido, use `bun`/`bunx`, em vez de npm/npx/yarn/pnpm. Python: prefira `uv` (`uv run`, `uv add`; `uv pip install -r requirements.txt` para requirements).
 - Se o projeto tem `bun.lock` (ou `bun.lockb`), use bun, mesmo que haja outro lockfile; avise do lockfile extra e proponha removê-lo. Se o projeto usa só outro gerenciador, use o dele e sugira migrar para bun, sem migrar sem aprovação. Nunca crie um segundo lockfile. Se um comando bun falhar por incompatibilidade, use `npx`/`npm run` só para executar, não para instalar.
 

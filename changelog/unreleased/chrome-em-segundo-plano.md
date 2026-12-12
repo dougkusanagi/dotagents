@@ -1,0 +1,1 @@
+- Adicionado: Regra para operar o Chrome já autenticado pela extensão do ChatGPT, em segundo plano, sem tomar a janela, o mouse nem o teclado.
