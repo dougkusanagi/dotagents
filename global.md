@@ -95,6 +95,12 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
   - Capture o “antes” antes de editar a tela. Se a tela já foi editada, capture-o a partir do branch base, em um worktree temporário.
   - Use dados de seed ou de teste. Nunca inclua capturas com dados reais de clientes, credenciais ou segredos.
   - Exiba as capturas de antes e depois sempre **lado a lado** para cada caso/tela — de preferência gerando uma **imagem unificada** com "Antes" à esquerda e "Depois" à direita (com rótulos claros), em vez de listas separadas de antes e depois — diretamente na resposta ao usuário (com os caminhos dos arquivos) e registre-as também no commit correspondente; quando houver PR, anexe-as com `gh pr edit --attach`, posicionando-as no corpo e conferindo que abrem corretamente (se o anexo falhar, avise na resposta).
+- Crítica de tela com a skill `impeccable`: use-a só para críticas pontuais, com `critique`, porque cada uma abre dois subagentes e custa caro. Se ela não estiver instalada, siga sem ela.
+  - Rode-a sem pedir, avisando antes em uma linha, ao terminar uma tela criada do zero ou uma refatoração grande de interface (tela refeita por inteiro ou mudança que afete várias telas). Esta regra autoriza os dois subagentes.
+  - Ofereça-a em uma linha, sem rodar, quando houver dúvida se a mudança é grande. Não a use em ajustes, correções ou telas simples.
+  - Rode-a no máximo uma vez por entrega, na tela principal e depois de corrigir os defeitos visíveis nas capturas. Para repetir, peça autorização.
+  - Trate o resultado como opinião: as regras visuais do projeto prevalecem. Corrija o que for defeito claro e apresente ao usuário as mudanças de gosto ou de identidade.
+  - Não ative a verificação automática (hooks) dela nem crie `PRODUCT.md` ou `DESIGN.md` sem pedido. Não envie ao Git a pasta `.impeccable/`.
 - Miniatura do projeto: em projetos com GUI, mantenha `.github/preview.png` (PNG 1280×640, tema claro, tela principal com dados realistas) e exiba-a no topo do `README.md`, logo após a frase de descrição, com texto alternativo e link relativo. Gere-a com a captura headless desta seção e atualize-a quando a tela principal mudar. Não crie para CLI nem biblioteca sem GUI.
 
 ## Seeds e dados de teste
