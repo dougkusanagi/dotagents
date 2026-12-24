@@ -1,0 +1,1 @@
+Alterado: O limite de processos dos testes E2E agora acompanha a máquina: até metade dos processadores, no máximo 6, em prioridade baixa e conforme a memória livre. Sem prioridade baixa, o limite é 2.
