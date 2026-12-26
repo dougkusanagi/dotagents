@@ -10,4 +10,5 @@ elif command -v uv >/dev/null 2>&1; then py=(uv run python)
 else echo "erro: Python 3 não encontrado" >&2; exit 1; fi
 export PYTHONUTF8=1
 if command -v cygpath >/dev/null 2>&1; then export DOTAGENTS_TEST_BASH="$(cygpath -w "$BASH")"; fi
+"${py[@]}" -c 'import ast, pathlib; [ast.parse(p.read_text(encoding="utf-8")) for p in pathlib.Path("skills").rglob("*.py")]'
 "${py[@]}" tests/integration.py

@@ -52,10 +52,31 @@ with tempfile.TemporaryDirectory(prefix='dotagents-tests-') as temp:
         (profile / 'AGENTS.md').write_text('previous rules\n')
     unrelated = home / '.codex_unrelated'
     unrelated.mkdir()
+    # Uma skill diferente com o mesmo nome é preservada; as demais não são tocadas.
+    own_skill = home / '.claude/skills/muse'
+    own_skill.mkdir(parents=True)
+    (own_skill / 'SKILL.md').write_text('own skill\n')
+    other_skill = home / '.claude/skills/other'
+    other_skill.mkdir()
+    (other_skill / 'SKILL.md').write_text('other skill\n')
     run([repo / 'install.sh'], env)
     command = home / '.local/bin/dotagents-sync'
     state = home / '.local/state/dotagents'
     memory = home / '.local/share/dotagents/memory'
+    skill_source = (repo / 'skills/muse/SKILL.md').read_text(encoding='utf-8')
+    for agent in [home / '.claude', home / '.codex', home / '.gemini', *profiles]:
+        assert (agent / 'skills/muse/SKILL.md').read_text(encoding='utf-8') == skill_source
+        assert (agent / 'skills/muse/scripts/muse.py').is_file()
+    assert not (home / '.config/opencode/skills').exists()
+    assert (other_skill / 'SKILL.md').read_text() == 'other skill\n'
+    skill_backups = list((state / 'skills-backup').glob('muse-*/muse/SKILL.md'))
+    assert [p.read_text() for p in skill_backups] == ['own skill\n']
+    # Mudanças no repositório chegam às skills instaladas, sem novos backups.
+    with (repo / 'skills/muse/SKILL.md').open('a') as skill_file:
+        skill_file.write('\nSKILL_SENTINEL\n')
+    run([home / '.local/bin/dotagents-sync'], env)
+    assert 'SKILL_SENTINEL' in (home / '.claude/skills/muse/SKILL.md').read_text(encoding='utf-8')
+    assert skill_backups == list((state / 'skills-backup').glob('muse-*/muse/SKILL.md'))
     for profile in profiles:
         assert points_to(profile / 'AGENTS.md', state / 'AGENTS.md')
         assert any(p.read_text() == 'previous rules\n' for p in profile.glob('AGENTS.md.bak-*'))
@@ -205,4 +226,4 @@ with tempfile.TemporaryDirectory(prefix='dotagents-tests-') as temp:
     assert BLOCK not in (migrated_state / 'CLAUDE.md').read_text()
     assert points_to(legacy_home / '.codex/AGENTS.md', migrated_state / 'AGENTS.md')
     run([legacy_home / '.local/bin/dotagents-sync'], old_env)
-    print('OK: installation, symlink command, memories, idempotence, backups, overrides and legacy migration')
+    print('OK: installation, skills, symlink command, memories, idempotence, backups, overrides and legacy migration')

@@ -154,6 +154,39 @@ write_out() {
   mv "$out.tmp" "$out"
 }
 
+# Instala uma skill do repositório: link ou, no Windows sem links, cópia marcada
+# com .dotagents. Uma pasta diferente com o mesmo nome vai para skills-backup no estado.
+install_skill() {
+  local source="$1" target="$2" backup
+  if [[ -L "$target" ]]; then
+    [[ "$(readlink "$target")" != "$source" ]] || return 0
+    rm -f "$target"
+  elif [[ -e "$target" ]]; then
+    if [[ -f "$target/.dotagents" ]] && diff -rq -x .dotagents "$source" "$target" >/dev/null; then
+      return 0
+    fi
+    if [[ ! -f "$target/.dotagents" ]] && ! diff -rq "$source" "$target" >/dev/null 2>&1; then
+      mkdir -p "$BUILD_DIR/skills-backup"
+      backup="$(mktemp -d "$BUILD_DIR/skills-backup/$(basename "$target")-$(date +%Y%m%d%H%M%S)-XXXX")"
+      cp -Rp "$target" "$backup/"
+      echo "backup: $backup"
+    fi
+    rm -rf "$target"
+  fi
+  mkdir -p "$(dirname "$target")"
+  if ln -s "$source" "$target" 2>/dev/null && [[ -L "$target" ]]; then
+    echo "link: $target -> $source"
+  elif [[ "$DOTAGENTS_WINDOWS" == 1 ]]; then
+    rm -rf "$target"
+    cp -R "$source" "$target"
+    echo "Gerado por $HOME_TXT/bin/sync. Edite $HOME_TXT/skills/ e rode dotagents-sync." > "$target/.dotagents"
+    echo "cópia: $target (links indisponíveis; rode dotagents-sync após cada mudança)"
+  else
+    echo "erro: não foi possível criar o link $target" >&2
+    return 1
+  fi
+}
+
 # Serializa execuções simultâneas. Usa flock; sem ele (ex.: Git Bash no Windows), um diretório de lock.
 acquire_lock() {
   if command -v flock >/dev/null 2>&1; then
@@ -177,7 +210,7 @@ acquire_lock() {
 }
 
 main() {
-  local pair target out index
+  local pair target out index skill
   mkdir -p "$EXTERNAL_DIR" "$MEMORY_DIR"
   acquire_lock
 
@@ -204,6 +237,14 @@ main() {
 
   for pair in "${TARGETS[@]}"; do
     link_target "${pair%%|*}" "${pair#*|}"
+    target="$(dirname "${pair%%|*}")"
+    # O OpenCode já lê ~/.claude/skills: instalar nele também duplicaria as skills.
+    [[ -d "$target" && "$target" != "$DOTAGENTS_XDG_CONFIG/opencode" ]] || continue
+    for skill in "$AGENTS_HOME"/skills/*/; do
+      [[ -f "$skill/SKILL.md" ]] || continue
+      skill="${skill%/}"
+      install_skill "$skill" "$target/skills/$(basename "$skill")"
+    done
   done
 
   if [[ -d "$MEMORY_DIR/.git" && -n "$(git -C "$MEMORY_DIR" status --porcelain)" ]]; then

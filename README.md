@@ -1,6 +1,6 @@
 # dotagents
 
-Regras globais e memórias em Markdown compartilhadas entre Claude Code, Codex, OpenCode e Gemini CLI. Só um índice estável entra no contexto; cada memória é lida sob demanda.
+Regras globais, memórias e skills compartilhadas entre Claude Code, Codex, OpenCode e Gemini CLI. Só um índice estável entra no contexto; cada memória é lida sob demanda.
 
 ## Instalação e atualização
 
@@ -50,7 +50,14 @@ Requer Python 3 apenas para os testes. Os testes de integração usam um HOME te
 - Memórias: `${DOTAGENTS_DATA}/memory`, padrão `~/.local/share/dotagents/memory`.
 - Regras pessoais: `${DOTAGENTS_CONFIG}/local.md`, padrão `~/.config/dotagents/local.md`.
 - Estado: `${DOTAGENTS_STATE}`, padrão `~/.local/state/dotagents`, com `AGENTS.md`, `CLAUDE.md` e `external/`.
+- Skills próprias: `skills/<nome>/`, instaladas pelo sync em cada agente.
 - Skills de outras ferramentas: `~/.agents/skills`, nunca gerenciado pelo dotagents.
+
+## Skills próprias
+
+O sync instala cada pasta de `skills/` em `~/.claude/skills`, `~/.gemini/skills` e na pasta `skills` de cada perfil do Codex, por link ou, no Windows sem links, por cópia. O OpenCode já lê `~/.claude/skills`. Edite a skill em `skills/` e rode `dotagents-sync`; não edite a cópia instalada. Uma pasta diferente com o mesmo nome é guardada em `skills-backup/`, no diretório de estado, antes da troca. Skills de outras origens não são alteradas.
+
+- `muse`: gera imagens e vídeos no site [muse.ai](https://muse.ai/) em segundo plano, sem abrir janela, e salva em Downloads. Requer `uv`, Google Chrome e uma conta no Muse. Na primeira vez em cada máquina, rode `uv run --script skills/muse/scripts/muse.py login`, entre na conta e feche a janela. A sessão fica em `%LOCALAPPDATA%\muse-skill` (Windows) ou `~/.local/share/muse-skill`: ela dá acesso à conta, não a compartilhe. Testada no Windows. Depende da interface do site e pode exigir ajustes se ele mudar.
 
 ## Skills recomendadas
 
