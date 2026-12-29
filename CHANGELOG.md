@@ -1,5 +1,6 @@
 # Novidades
 
+- 2026-12-29 · 0.6.0 — Melhorias já notadas citadas no resumo das tarefas e uso do Chrome em segundo plano. [Detalhes](changelog/0.6.0.md)
 - 2026-12-26 · 0.5.0 — Skill `muse` para gerar imagens e vídeos em segundo plano, instalação de skills pelo sync e ajustes nas regras de testes E2E e crítica de telas. [Detalhes](changelog/0.5.0.md)
 - 2026-12-16 · 0.4.0 — Espaçamento por proximidade, descrições mais claras e limpeza de branches temporárias. [Detalhes](changelog/0.4.0.md)
 - 2026-12-10 · 0.3.0 — Limpeza de branches no GitHub, atualizações nas regras de interface e Android e correções de validação. [Detalhes](changelog/0.3.0.md)

@@ -1,1 +1,0 @@
-- Adicionado: Regra para citar, ao concluir uma tarefa, até 2 melhorias já notadas durante o trabalho, sem gastar uso extra para procurá-las.
