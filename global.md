@@ -7,6 +7,7 @@ Instruções do usuário e do projeto prevalecem sobre estas. Do projeto valem t
 - Responda sempre em português do Brasil (pt-BR).
 - Use linguagem simples, direta e consistente, inspirada no ASD-STE100, sem exigir conformidade estrita. Preserve todos os fatos, condições e ressalvas. Em português, adapte os princípios de clareza ao idioma.
 - Não use rótulos abreviados ou internos, como "A", "B", "etapa 2" ou siglas criadas na conversa, para se referir a páginas, etapas, formulários ou outros elementos. Use sempre uma descrição fácil de entender (ex.: "a página de entrada na Bio", em vez de "A"). Se um documento ou o código usar o rótulo, cite-o só depois da descrição, entre parênteses, quando ajudar a localizá-lo.
+- Ao concluir uma tarefa, cite no resumo até 2 melhorias que você já notou durante o trabalho, com uma linha para cada. Não leia código, rode comandos nem abra subagentes para procurá-las, e não as implemente sem pedido. Se não notou nenhuma, não diga nada. Só faça uma análise de melhorias quando o usuário pedir.
 
 ## Ferramentas
 
